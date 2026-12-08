@@ -52,6 +52,15 @@ JOURNALS = {
     "euclid":   {"column": 289.08,    "full": 578.16,    "style": "euclid",
                  "tex": "", "aspect": 0.75,
                  "name": "Euclid Consortium (A&A, niceplots look)"},
+    # Chemistry: one style per publisher, as each publisher's figure guide
+    # applies to all its journals. RSC: 8.3 cm / 17.1 cm. ACS: 240 / 504
+    # PostScript points (3.33 in / 7 in), i.e. 240.9 / 505.89 LaTeX pt.
+    "rsc":      {"column": 236.1579,  "full": 486.5421,  "style": "rsc",
+                 "tex": _SANS_TEX,
+                 "name": "Royal Society of Chemistry journals"},
+    "acs":      {"column": 240.9,     "full": 505.89,    "style": "acs",
+                 "tex": _SANS_TEX,
+                 "name": "American Chemical Society journals"},
     # Not journals, but handy width presets (they use the MNRAS look):
     "thesis":   {"column": 426.79135, "full": 426.79135, "style": "mnras",
                  "tex": _SERIF_TEX,
@@ -68,6 +77,8 @@ _ALIASES = {
     "prl": "prd", "aps": "prd", "revtex": "prd",
     "nature": "natastro", "natureastronomy": "natastro", "natastron": "natastro",
     "ec": "euclid", "euclidconsortium": "euclid", "niceplots": "euclid",
+    "royalsocietyofchemistry": "rsc",
+    "americanchemicalsociety": "acs", "jacs": "acs", "achemso": "acs",
     "mnras_full": "mnras",  # legacy name from the old set_size() API
 }
 
@@ -109,26 +120,23 @@ def set_style(journal="mnras", *, usetex=False, grid=None, palette=None,
         One of ``"mnras"``, ``"rasti"``, ``"aanda"`` (aliases ``"a&a"``,
         ``"aa"``), ``"apj"`` (aliases ``"apjl"``, ``"aastex"``), ``"oja"``,
         ``"prd"`` (aliases ``"prl"``, ``"revtex"``), ``"jcap"``,
-        ``"natastro"`` (alias ``"nature"``), ``"euclid"`` (alias ``"ec"``;
-        Euclid Consortium papers in the look of the ECEB's niceplots),
-        ``"thesis"`` or ``"beamer"``.
+        ``"natastro"`` (alias ``"nature"``), ``"rsc"`` (Royal Society of
+        Chemistry journals), ``"acs"`` (American Chemical Society
+        journals; alias ``"jacs"``), ``"thesis"`` or ``"beamer"``.
     usetex : bool, optional
         If True, render all text with a real LaTeX installation using
         fonts matching the journal (newtx Times for the serif journals,
-        Helvetica for Nature Astronomy, Computer Modern Sans for Euclid).
+        Helvetica for Nature Astronomy, RSC and ACS).
         Default False (portable mathtext).
     grid : bool, optional
         Override the style's grid setting (the styles default to a
-        subtle grid, except ``"euclid"``; pass ``grid=False`` for a clean
-        journal look).
+        subtle grid; pass ``grid=False`` for a clean journal look).
     palette : str or sequence of colours, optional
-        Replace the colour cycle. A name — ``"default"``, ``"okabe_ito"``,
-        ``"petroff8"``, ``"petroff10"``, ``"tol_vibrant"``, or one of the
-        Euclid niceplots schemes ``"categorical1"``, ``"categorical2"``,
-        ``"categorical3"``, ``"sequential"``, ``"diverging"`` (see
-        :func:`euclid_colors`); ``"cmr.<name>"`` for 8 colours sampled
-        from a CMasher colormap (see :func:`cmasher_colors`) — or any
-        list or dict of colours.
+        Replace the colour cycle. ``"cmr.<name>"`` gives 8 colours
+        sampled from a CMasher colormap (see :func:`cmasher_colors`);
+        the built-in names are ``"default"``, ``"okabe_ito"``,
+        ``"petroff8"``, ``"petroff10"`` and ``"tol_vibrant"``. Any list
+        or dict of colours works too.
     cmap : str, optional
         Default colormap for ``imshow``, ``pcolormesh``, ``scatter`` etc.
         (the styles use ``viridis``): any matplotlib colormap name, or
@@ -142,7 +150,6 @@ def set_style(journal="mnras", *, usetex=False, grid=None, palette=None,
     --------
     >>> pa.set_style("aanda")
     >>> pa.set_style("mnras", usetex=True, grid=False)
-    >>> pa.set_style("euclid", palette="categorical3")
     >>> pa.set_style("mnras", palette="cmr.rainforest", cmap="cmr.ocean")
     """
     key = _resolve(journal)
@@ -203,9 +210,8 @@ def figsize(width="column", *, journal=None, fraction=1.0, nrows=1, ncols=1,
         Subplot grid shape; the height scales so each panel keeps the
         requested aspect ratio.
     aspect : float, optional
-        Height/width ratio of one panel. Default: the journal's own — the
-        golden ratio (0.618) everywhere except ``"euclid"``, which follows
-        niceplots' 4:3. Use ``aspect=1`` for square panels.
+        Height/width ratio of one panel. Default: the journal's own,
+        the golden ratio (0.618). Use ``aspect=1`` for square panels.
     height : float, optional
         Explicit figure height in inches (overrides ``aspect``).
 

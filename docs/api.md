@@ -8,8 +8,8 @@ import plotastro as pa
 
 The reference is split by topic into the pages below, grouped in three
 sets. Each table lists everything a page documents. The guides
-({doc}`quickstart`, {doc}`colors`, {doc}`markers`, {doc}`authors`) show the
-same features in use.
+({doc}`quickstart`, {doc}`colors`, {doc}`markers`, {doc}`authors`,
+{doc}`tables`) show the same features in use.
 
 ## Figures
 
@@ -36,16 +36,6 @@ same features in use.
 
 ## Colours
 
-**{doc}`api/colors`**
-
-| name | what it does |
-|---|---|
-| {data}`~plotastro.COLORS`, {data}`~plotastro.CYCLE` | the default colour-blind-friendly cycle, by name and in order |
-| {data}`~plotastro.OKABE_ITO`, {data}`~plotastro.PETROFF8`, {data}`~plotastro.PETROFF10`, {data}`~plotastro.TOL_VIBRANT`, {data}`~plotastro.PAIRED` | more palettes |
-| {func}`~plotastro.euclid_colors` | the Euclid niceplots colour schemes, by name |
-| {func}`~plotastro.lighten`, {func}`~plotastro.darken` | matched shades without transparency |
-| {func}`~plotastro.show_colors` | swatch chart of a palette |
-
 **{doc}`api/cmasher`** (optional `cmasher` package)
 
 | name | what it does |
@@ -53,42 +43,18 @@ same features in use.
 | {func}`~plotastro.cmasher_colors` | `n` discrete colours sampled from a CMasher colormap |
 | {func}`~plotastro.cmasher_cmap` | a CMasher colormap, optionally cut or split into levels |
 
+**{doc}`api/colors`**
+
+| name | what it does |
+|---|---|
+| {data}`~plotastro.COLORS`, {data}`~plotastro.CYCLE` | the default colour cycle, by name and in order |
+| {data}`~plotastro.OKABE_ITO`, {data}`~plotastro.PETROFF8`, {data}`~plotastro.PETROFF10`, {data}`~plotastro.TOL_VIBRANT`, {data}`~plotastro.PAIRED` | more palettes |
+| {func}`~plotastro.lighten`, {func}`~plotastro.darken` | matched shades without transparency |
+| {func}`~plotastro.show_colors` | swatch chart of a palette |
+
 **{doc}`api/accessibility`**
 
-<<<<<<< HEAD
-```{eval-rst}
-.. autofunction:: plotastro.show_colors
-.. autofunction:: plotastro.show_markers
-.. autofunction:: plotastro.show_linestyles
-```
-
-## Author lists
-
-```{eval-rst}
-.. autofunction:: plotastro.authorlist
-```
-
-The `plotastro-authors` command-line tool wraps this function; run
-`plotastro-authors --help` for its options.
-
-## Tables
-
-```{eval-rst}
-.. autofunction:: plotastro.latex_table
-```
-
-See {doc}`tables` for a worked example.
-
-## Journal data and legacy
-
-```{eval-rst}
-.. autofunction:: plotastro.set_size
-```
-
-| name | contents |
-=======
 | name | what it does |
->>>>>>> dev
 |---|---|
 | {func}`~plotastro.simulate_cvd` | how colours look with a colour-vision deficiency, or in greyscale |
 | {func}`~plotastro.check_colors` | a palette next to its simulations |
@@ -102,6 +68,12 @@ See {doc}`tables` for a worked example.
 |---|---|
 | {func}`~plotastro.authorlist` | LaTeX author/affiliation block for a journal, from a CSV file |
 | `plotastro-authors` | the same from the command line |
+
+**{doc}`api/tables`**
+
+| name | what it does |
+|---|---|
+| {func}`~plotastro.latex_table` | a LaTeX table from a DataFrame, astropy Table, array or dict of columns, with `value ± error` columns |
 
 ## Package
 
@@ -122,8 +94,8 @@ api/markers
 :hidden:
 :caption: Colours
 
-api/colors
 api/cmasher
+api/colors
 api/accessibility
 ```
 
@@ -132,4 +104,5 @@ api/accessibility
 :caption: LaTeX output
 
 api/authors
+api/tables
 ```

@@ -1,10 +1,47 @@
 # Changelog
 
-## 1.2.0b1 — 2026-10-06 (beta)
+## 1.1.1 — 2026-10-09
+
+### Added
+- `rsc` style for all Royal Society of Chemistry journals (8.3 cm /
+  17.1 cm columns, from the RSC figure guide) and `acs` style for all
+  American Chemical Society journals (3.33 in / 7 in, from the ACS author
+  guidelines; aliases `jacs`, `achemso`). Both use sans-serif lettering
+  with all text at 8 pt, and no line thinner than 0.5 pt, as ACS asks.
+  `authorlist` has no format for them yet: it raises a `ValueError`
+  pointing to `journal="generic"`.
+
+### Changed
+- The documentation now says that `prd` suits every *Physical Review*
+  journal (PRL, PRA, PRB, PRC, PRE, PRX, ...), since they share the
+  REVTeX layout.
+
+## 1.1.0 — 2026-10-06
+
+The stable release of the 1.1 series: everything in the 1.1.0b1 and
+1.1.0b2 betas below, plus documentation. `pip install plotastro` now
+gives this version. No change in behaviour since 1.1.0b2.
+
+### Added
+- Install instructions for conda-forge
+  (`conda install -c conda-forge plotastro`, Python 3.11 or newer).
+- The API reference is split into one page per topic (styles, colours,
+  CMasher, markers, authors, accessibility). The colours page has a
+  longer guide to colormaps: which map suits which kind of data, lines
+  coloured by a parameter with a colour bar, diverging and cyclic data,
+  and common errors. The tutorial notebook runs the same examples.
+- The docstrings of `lighten`, `darken`, `check_colors`,
+  `current_journal`, `subplots`, `set_size`, `style_cycler`,
+  `show_colors`, `show_markers` and `show_linestyles` now list their
+  parameters and return values.
+- A test checks that every public name is in the API reference and that
+  the constants it shows match the code.
+
+## 1.1.0b2 — 2026-10-06 (beta)
 
 A pre-release: `pip install plotastro` still gives the stable 1.0.1. To try
 this beta, use `pip install --pre plotastro` (or `pip install
-"plotastro==1.2.0b1"`).
+"plotastro==1.1.0b2"`).
 
 ### Changed
 - Legends now sit on a translucent white background (70 % opaque, no
